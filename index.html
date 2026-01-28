@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Odyssey Bow - Legendary Challenge</title>
+    <title>Odysseus' Bow - Legendary Challenge</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
         
@@ -312,6 +312,7 @@
             animation: pointRight 2s ease-in-out infinite;
             z-index: 5;
             text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            transition: opacity 0.5s ease;
         }
 
         @keyframes pointRight {
@@ -530,7 +531,7 @@
                 <div class="welcome-bow-limb upper"></div>
                 <div class="welcome-bow-limb lower"></div>
             </div>
-            <h1 class="title">ODYSSEY BOW</h1>
+            <h1 class="title">ODYSSEUS' BOW</h1>
             <div class="boat">⛵</div>
             <p class="subtitle">The Legendary Challenge</p>
             <button class="play-btn" id="startBtn">PLAY</button>
@@ -796,15 +797,30 @@
                 if (deviation <= gameState.bendTolerance) {
                     // Success!
                     gameState.bendsCompleted[index] = true;
-                    point.style.background = 'radial-gradient(circle, rgba(74, 222, 128, 0.8) 0%, rgba(74, 222, 128, 0.3) 70%, transparent 100%)';
+                    point.style.background = 'radial-gradient(circle, rgba(74, 222, 128, 0.9) 0%, rgba(74, 222, 128, 0.4) 60%, transparent 100%)';
                     point.style.borderColor = '#4ade80';
                     
                     showFeedback(`Point ${index + 1} locked! ✓`, '#4ade80');
                     
+                    // Hide direction hint after first bend
+                    if (index === 0) {
+                        directionHint.style.opacity = '0';
+                        setTimeout(() => {
+                            directionHint.style.display = 'none';
+                        }, 500);
+                    }
+                    
+                    // Move string as bow bends
+                    const totalBent = gameState.bendsCompleted.filter(b => b).length;
+                    const stringPosition = 30 + (totalBent * 2.5); // Gradually move right
+                    string.style.left = stringPosition + '%';
+                    
                     // Check if all bends are complete
                     if (gameState.bendsCompleted.every(b => b)) {
                         setTimeout(() => {
-                            gamePhase.textContent = 'Phase 2: Attach the string';
+                            gameInstruction.textContent = 'Attach the string →';
+                            string.classList.remove('loose');
+                            string.classList.add('attached');
                             stringPoint.style.display = 'block';
                             showFeedback('Now carefully attach the string...', '#d4af37');
                         }, 1500);
@@ -984,16 +1000,23 @@
             bowLimb.style.transform = 'translateX(-50%)';
             bowLimb.classList.remove('broken');
             string.style.height = '45%';
+            string.style.left = '30%';
+            string.classList.remove('attached');
+            string.classList.add('loose');
             string.style.background = 'linear-gradient(180deg, #e8d5b7 0%, #c9b393 100%)';
             stringPoint.style.display = 'none';
             
+            // Reset direction hint
+            directionHint.style.display = 'block';
+            directionHint.style.opacity = '0.6';
+            
             bendPoints.forEach(point => {
                 point.style.display = 'block';
-                point.style.background = 'radial-gradient(circle, rgba(212, 175, 55, 0.8) 0%, rgba(212, 175, 55, 0.3) 70%, transparent 100%)';
+                point.style.background = 'radial-gradient(circle, rgba(212, 175, 55, 0.9) 0%, rgba(212, 175, 55, 0.4) 60%, transparent 100%)';
                 point.style.borderColor = 'var(--gold)';
             });
             
-            gamePhase.textContent = 'Phase 1: Bend the wood';
+            gameInstruction.textContent = 'Bend the bow → Fix the string';
             feedback.classList.remove('show');
             updateStressMeter();
             
@@ -1007,7 +1030,6 @@
             });
             
             gameState.attempts++;
-            attemptsDisplay.textContent = `Attempts: ${gameState.attempts}`;
         }
 
         function victory() {
