@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Odyssey Bow - Legendary Challenge</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        :root {
+            --olive-dark: #2d3a1f;
+            --olive-medium: #5c6e3f;
+            --olive-light: #8b9f5f;
+            --gold: #d4af37;
+            --bronze: #cd7f32;
+            --cream: #f5e6d3;
+            --ancient-red: #8b1a1a;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(180deg, #1a1f12 0%, #2d3a1f 50%, #1a1f12 100%);
+            color: var(--cream);
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Greek pattern overlay */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(212, 175, 55, 0.02) 50px, rgba(212, 175, 55, 0.02) 51px),
+                repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(212, 175, 55, 0.02) 50px, rgba(212, 175, 55, 0.02) 51px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            z-index: 2;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .welcome-bow {
+            width: 200px;
+            height: 250px;
+            position: relative;
+            margin-bottom: 30px;
+            animation: bowGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes bowGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3)); }
+            50% { filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.6)); }
+        }
+
+        .welcome-bow-limb {
+            position: absolute;
+            width: 12px;
+            height: 120px;
+            background: linear-gradient(90deg, #5c4033 0%, #8b6f47 50%, #5c4033 100%);
+            border-radius: 6px;
+            box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .welcome-bow-limb.upper {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) rotate(-25deg);
+            transform-origin: bottom center;
+        }
+
+        .welcome-bow-limb.lower {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) rotate(25deg);
+            transform-origin: top center;
+        }
+
+        .welcome-bow-string {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 220px;
+            background: linear-gradient(180deg, #e8d5b7 0%, #c9b393 100%);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.3);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .boat {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: var(--olive-light);
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+            color: var(--olive-dark);
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 18px 60px;
+            border: 3px solid var(--gold);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .play-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Story Screen */
+        .story-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .story-content {
+            max-width: 500px;
+            background: rgba(29, 38, 18, 0.85);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .story-title {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .story-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--cream);
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+            color: var(--olive-dark);
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 14px 50px;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Game Screen */
+        .game-screen {
+            display: none;
+            height: 100%;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .game-header {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .game-instruction {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 1px;
+        }
+
+        .stress-meter-container {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .stress-label {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            color: var(--cream);
+            margin-bottom: 8px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            letter-spacing: 2px;
+        }
+
+        .stress-meter {
+            width: 25px;
+            height: 300px;
+            background: rgba(29, 38, 18, 0.8);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .stress-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(0deg, #4ade80 0%, #fbbf24 50%, #ef4444 100%);
+            transition: height 0.3s ease, background 0.3s ease;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            border-radius: 0 0 12px 12px;
+        }
+
+        .bow-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 600px;
+        }
+
+        .bend-direction-hint {
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 50px;
+            color: var(--gold);
+            opacity: 0.6;
+            animation: pointRight 2s ease-in-out infinite;
+            z-index: 5;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        @keyframes pointRight {
+            0%, 100% { transform: translateY(-50%) translateX(0); opacity: 0.6; }
+            50% { transform: translateY(-50%) translateX(10px); opacity: 1; }
+        }
+
+        .bow {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .bow-limb {
+            position: absolute;
+            width: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 90%;
+            top: 5%;
+            background: linear-gradient(90deg, #5c4033 0%, #8b6f47 50%, #5c4033 100%);
+            border-radius: 8px;
+            box-shadow: inset -3px 0 8px rgba(0, 0, 0, 0.4), 3px 0 8px rgba(0, 0, 0, 0.3);
+            transition: none;
+        }
+
+        .grip {
+            display: none;
+        }
+
+        .string {
+            position: absolute;
+            top: 8%;
+            left: 30%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 45%;
+            background: linear-gradient(180deg, #e8d5b7 0%, #c9b393 100%);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 0 2px rgba(255, 255, 255, 0.5);
+            z-index: 4;
+            transition: left 0.3s ease, height 0.15s ease-out;
+        }
+
+        .string.loose {
+            left: 30%;
+            opacity: 0.7;
+        }
+
+        .string.attached {
+            left: 50%;
+            opacity: 1;
+        }
+
+        .bend-point {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.9) 0%, rgba(212, 175, 55, 0.4) 60%, transparent 100%);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 6;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5), inset 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+            50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+        }
+
+        .string-point {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle, rgba(232, 213, 183, 0.9) 0%, rgba(201, 179, 147, 0.5) 60%, transparent 100%);
+            border: 2px solid var(--cream);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 6;
+            animation: pulse 2s ease-in-out infinite 0.5s;
+            box-shadow: 0 0 15px rgba(232, 213, 183, 0.5), inset 0 0 8px rgba(232, 213, 183, 0.3);
+            display: none;
+        }
+
+        .feedback {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--ancient-red);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            font-weight: 600;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feedback.show {
+            opacity: 1;
+        }
+
+        .reset-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(139, 26, 26, 0.8);
+            color: var(--cream);
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 30px;
+            border: 2px solid var(--ancient-red);
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(139, 26, 26, 1);
+            box-shadow: 0 4px 15px rgba(139, 26, 26, 0.5);
+        }
+
+        /* Victory Screen */
+        .victory-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .victory-title {
+            font-family: 'Cinzel', serif;
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.5);
+            margin-bottom: 30px;
+            animation: victoryGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes victoryGlow {
+            0%, 100% { text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.5); }
+            50% { text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 50px rgba(212, 175, 55, 0.8); }
+        }
+
+        .victory-text {
+            font-size: 22px;
+            color: var(--cream);
+            max-width: 500px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .victory-stats {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .crack-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 7;
+        }
+
+        .crack-line {
+            position: absolute;
+            background: rgba(139, 26, 26, 0.8);
+            width: 2px;
+            transform-origin: top center;
+        }
+
+        .broken {
+            animation: break 0.3s ease-out forwards;
+        }
+
+        @keyframes break {
+            0% { transform: rotate(0deg) translateY(0); }
+            100% { transform: rotate(15deg) translateY(50px); opacity: 0; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-bow">
+                <div class="welcome-bow-string"></div>
+                <div class="welcome-bow-limb upper"></div>
+                <div class="welcome-bow-limb lower"></div>
+            </div>
+            <h1 class="title">ODYSSEY BOW</h1>
+            <div class="boat">⛵</div>
+            <p class="subtitle">The Legendary Challenge</p>
+            <button class="play-btn" id="startBtn">PLAY</button>
+        </div>
+
+        <!-- Story Screen -->
+        <div class="story-screen" id="storyScreen">
+            <div class="story-content">
+                <h2 class="story-title">The Bow of Odysseus</h2>
+                <p class="story-text">
+                    Upon returning to Ithaca after twenty years, Odysseus found his palace overrun with suitors 
+                    vying for his wife Penelope. To end this, she declared: whoever could string the great bow 
+                    of Odysseus and shoot an arrow through twelve axe heads would win her hand.
+                </p>
+                <p class="story-text">
+                    One hundred and eight suitors tried and failed. The bow was impossible to bend, requiring 
+                    not just strength, but perfect technique and timing. Only Odysseus himself could master it—a 
+                    feat that proved his identity and sealed the suitors' doom.
+                </p>
+                <p class="story-text" style="text-align: center; font-style: italic; color: var(--gold); margin-top: 25px;">
+                    Now, can you master the legendary bow?
+                </p>
+                <button class="continue-btn" id="continueBtn">BEGIN</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div class="game-screen" id="gameScreen">
+            <div class="game-header">
+                <div class="game-instruction" id="gameInstruction">Bend the bow → Fix the string</div>
+            </div>
+
+            <div class="stress-meter-container">
+                <div class="stress-label">STRESS</div>
+                <div class="stress-meter">
+                    <div class="stress-fill" id="stressFill"></div>
+                </div>
+            </div>
+
+            <div class="bow-container">
+                <div class="bend-direction-hint" id="directionHint">→</div>
+                <div class="bow" id="bow">
+                    <div class="bow-limb" id="bowLimb"></div>
+                    <div class="grip"></div>
+                    <div class="string loose" id="string"></div>
+                    
+                    <!-- 8 Bend points along the bow -->
+                    <div class="bend-point" id="bend1" style="top: 10%; left: 50%;"></div>
+                    <div class="bend-point" id="bend2" style="top: 20%; left: 50%;"></div>
+                    <div class="bend-point" id="bend3" style="top: 30%; left: 50%;"></div>
+                    <div class="bend-point" id="bend4" style="top: 40%; left: 50%;"></div>
+                    <div class="bend-point" id="bend5" style="top: 60%; left: 50%;"></div>
+                    <div class="bend-point" id="bend6" style="top: 70%; left: 50%;"></div>
+                    <div class="bend-point" id="bend7" style="top: 80%; left: 50%;"></div>
+                    <div class="bend-point" id="bend8" style="top: 90%; left: 50%;"></div>
+                    
+                    <!-- String attachment point -->
+                    <div class="string-point" id="stringPoint" style="top: 95%; left: 50%;"></div>
+                </div>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+            <button class="reset-btn" id="resetBtn">TRY AGAIN</button>
+        </div>
+
+        <!-- Victory Screen -->
+        <div class="victory-screen" id="victoryScreen">
+            <h1 class="victory-title">LEGENDARY!</h1>
+            <p class="victory-text">
+                Like Odysseus himself, you have mastered the impossible. Your patience, precision, 
+                and unwavering determination have proven you worthy of wielding the legendary bow!
+            </p>
+            <div class="victory-stats" id="victoryStats"></div>
+            <button class="play-btn" id="playAgainBtn">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script>
+        // Audio setup
+        const bendSound = new Audio('/mnt/user-data/uploads/breaking-wood-356120.mp3');
+        const breakSound = new Audio('/mnt/user-data/uploads/wooden_crate_smash-4-387903.mp3');
+        
+        // Game state
+        let gameState = {
+            attempts: 0,
+            bendsCompleted: [false, false, false, false, false, false, false, false],
+            bendProgress: [0, 0, 0, 0, 0, 0, 0, 0],
+            stringAttached: false,
+            isBroken: false,
+            bowStress: 0,
+            maxStress: 100,
+            optimalBendValues: [25, 30, 35, 40, 40, 35, 30, 25], // Optimal bend for each point
+            bendTolerance: 8 // How much deviation is allowed
+        };
+
+        // UI elements
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const storyScreen = document.getElementById('storyScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const victoryScreen = document.getElementById('victoryScreen');
+        const gameInstruction = document.getElementById('gameInstruction');
+        const feedback = document.getElementById('feedback');
+        const bowLimb = document.getElementById('bowLimb');
+        const string = document.getElementById('string');
+        const stringPoint = document.getElementById('stringPoint');
+        const stressFill = document.getElementById('stressFill');
+        const directionHint = document.getElementById('directionHint');
+        const bendPoints = [];
+        
+        for (let i = 1; i <= 8; i++) {
+            bendPoints.push(document.getElementById(`bend${i}`));
+        }
+
+        // Button handlers
+        document.getElementById('startBtn').addEventListener('click', () => {
+            welcomeScreen.style.display = 'none';
+            storyScreen.style.display = 'flex';
+        });
+
+        document.getElementById('continueBtn').addEventListener('click', () => {
+            storyScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            startGame();
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', resetGame);
+        document.getElementById('playAgainBtn').addEventListener('click', () => {
+            victoryScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            resetGame();
+        });
+
+        function startGame() {
+            gameState.attempts++;
+        }
+
+        function updateStressMeter() {
+            const stressPercent = (gameState.bowStress / gameState.maxStress) * 100;
+            stressFill.style.height = stressPercent + '%';
+            
+            // Keep the gradient consistent as it fills from bottom
+            stressFill.style.background = 'linear-gradient(0deg, #4ade80 0%, #fbbf24 50%, #ef4444 100%)';
+        }
+
+        function updateBowShape() {
+            // Create smooth curve using SVG path
+            const points = [];
+            const centerX = 150;
+            const startY = 30;
+            const height = 540;
+            
+            for (let i = 0; i < 8; i++) {
+                const y = startY + (height / 7) * i;
+                const bendAmount = gameState.bendProgress[i];
+                const x = centerX + bendAmount * 2; // Bend to the right
+                points.push({x, y});
+            }
+            
+            // Create path string
+            let pathData = `M ${centerX} ${startY - 10}`;
+            points.forEach((point, i) => {
+                if (i === 0) {
+                    pathData += ` L ${point.x} ${point.y}`;
+                } else {
+                    pathData += ` Q ${points[i-1].x} ${(points[i-1].y + point.y) / 2}, ${point.x} ${point.y}`;
+                }
+            });
+            pathData += ` L ${centerX} ${startY + height + 10}`;
+            
+            // Apply visual transformation (simplified for now using clip-path)
+            const maxBend = Math.max(...gameState.bendProgress);
+            bowLimb.style.clipPath = maxBend > 0 ? 'none' : 'none';
+            bowLimb.style.transform = `translateX(-50%) translateX(${maxBend}px)`;
+        }
+
+        // Bend point interactions
+        bendPoints.forEach((point, index) => {
+            let pressStartTime = 0;
+            let bendProgress = 0;
+            let isPressed = false;
+            let bendInterval;
+            let lastStressIncrease = 0;
+
+            const startBend = (e) => {
+                e.preventDefault();
+                if (gameState.isBroken || gameState.bendsCompleted[index]) return;
+                
+                isPressed = true;
+                pressStartTime = Date.now();
+                bendProgress = gameState.bendProgress[index];
+                lastStressIncrease = Date.now();
+                
+                bendSound.currentTime = 0;
+                bendSound.play().catch(e => console.log('Audio play prevented:', e));
+                
+                bendInterval = setInterval(() => {
+                    if (!isPressed) return;
+                    
+                    const now = Date.now();
+                    const timeSinceStart = now - pressStartTime;
+                    const timeSinceLastStress = now - lastStressIncrease;
+                    
+                    // Increase bend progress slowly
+                    bendProgress += 0.4;
+                    gameState.bendProgress[index] = bendProgress;
+                    
+                    // Calculate how far from optimal
+                    const optimal = gameState.optimalBendValues[index];
+                    const deviation = Math.abs(bendProgress - optimal);
+                    
+                    // Stress increases faster when far from optimal
+                    if (timeSinceLastStress > 200) { // Every 200ms
+                        if (deviation > gameState.bendTolerance * 2) {
+                            gameState.bowStress += 3;
+                        } else if (deviation > gameState.bendTolerance) {
+                            gameState.bowStress += 1.5;
+                        } else {
+                            gameState.bowStress += 0.3; // Even perfect bending adds slight stress
+                        }
+                        lastStressIncrease = now;
+                    }
+                    
+                    updateStressMeter();
+                    updateBowShape();
+                    
+                    // Feedback based on position
+                    if (Math.abs(bendProgress - optimal) < gameState.bendTolerance / 2) {
+                        showFeedback('Perfect zone! Release now!', '#4ade80');
+                    } else if (Math.abs(bendProgress - optimal) < gameState.bendTolerance) {
+                        showFeedback('Good zone - close to optimal', '#fbbf24');
+                    } else if (bendProgress > optimal + gameState.bendTolerance * 2) {
+                        showFeedback('Too much! Releasing stress...', '#ef4444');
+                    }
+                    
+                    // Break if stress is too high
+                    if (gameState.bowStress >= gameState.maxStress) {
+                        breakBow('bow');
+                        clearInterval(bendInterval);
+                        return;
+                    }
+                    
+                    // Also can break from extreme over-bending
+                    if (bendProgress > optimal + gameState.bendTolerance * 3) {
+                        breakBow('bow');
+                        clearInterval(bendInterval);
+                        return;
+                    }
+                }, 50);
+            };
+
+            const endBend = (e) => {
+                e.preventDefault();
+                if (!isPressed || gameState.isBroken) return;
+                
+                isPressed = false;
+                clearInterval(bendInterval);
+                bendSound.pause();
+                
+                const optimal = gameState.optimalBendValues[index];
+                const deviation = Math.abs(bendProgress - optimal);
+                
+                // Check if bend is within tolerance
+                if (deviation <= gameState.bendTolerance) {
+                    // Success!
+                    gameState.bendsCompleted[index] = true;
+                    point.style.background = 'radial-gradient(circle, rgba(74, 222, 128, 0.8) 0%, rgba(74, 222, 128, 0.3) 70%, transparent 100%)';
+                    point.style.borderColor = '#4ade80';
+                    
+                    showFeedback(`Point ${index + 1} locked! ✓`, '#4ade80');
+                    
+                    // Check if all bends are complete
+                    if (gameState.bendsCompleted.every(b => b)) {
+                        setTimeout(() => {
+                            gamePhase.textContent = 'Phase 2: Attach the string';
+                            stringPoint.style.display = 'block';
+                            showFeedback('Now carefully attach the string...', '#d4af37');
+                        }, 1500);
+                    }
+                } else if (bendProgress < optimal - gameState.bendTolerance) {
+                    showFeedback('Released too early! Try again.', '#ef4444');
+                    // Reset this point's progress
+                    gameState.bendProgress[index] = 0;
+                    updateBowShape();
+                } else {
+                    // Over-bent
+                    showFeedback('Bent too far!', '#ef4444');
+                    gameState.bowStress += 10; // Penalty for over-bending
+                    updateStressMeter();
+                    // Reset this point's progress
+                    gameState.bendProgress[index] = 0;
+                    updateBowShape();
+                    
+                    if (gameState.bowStress >= gameState.maxStress) {
+                        breakBow('bow');
+                    }
+                }
+            };
+
+            // Touch events
+            point.addEventListener('touchstart', startBend);
+            point.addEventListener('touchend', endBend);
+            point.addEventListener('touchcancel', endBend);
+            
+            // Mouse events for desktop testing
+            point.addEventListener('mousedown', startBend);
+            point.addEventListener('mouseup', endBend);
+            point.addEventListener('mouseleave', (e) => {
+                if (isPressed) endBend(e);
+            });
+        });
+
+        // String attachment
+        let stringPressStart = 0;
+        let stringProgress = 0;
+        let isStringingPressed = false;
+        let stringInterval;
+        let lastStringStress = 0;
+
+        const startStringing = (e) => {
+            e.preventDefault();
+            if (gameState.isBroken || !gameState.bendsCompleted.every(b => b)) return;
+            
+            isStringingPressed = true;
+            stringPressStart = Date.now();
+            stringProgress = 0;
+            lastStringStress = Date.now();
+            
+            bendSound.currentTime = 0;
+            bendSound.play().catch(e => console.log('Audio play prevented:', e));
+            
+            stringInterval = setInterval(() => {
+                if (!isStringingPressed) return;
+                
+                const now = Date.now();
+                const timeSinceLastStress = now - lastStringStress;
+                
+                stringProgress += 0.5;
+                
+                // String stress
+                if (timeSinceLastStress > 150) {
+                    gameState.bowStress += 0.8;
+                    lastStringStress = now;
+                }
+                
+                updateStressMeter();
+                
+                // Extend string
+                const stringLength = 45 + (stringProgress * 0.7);
+                string.style.height = `${Math.min(stringLength, 90)}%`;
+                
+                if (stringProgress >= 55 && stringProgress <= 70) {
+                    showFeedback('Perfect tension! Release now!', '#4ade80');
+                } else if (stringProgress > 70) {
+                    showFeedback('Too much tension!', '#ef4444');
+                }
+                
+                // Break if too much stress or over-extended
+                if (gameState.bowStress >= gameState.maxStress || stringProgress > 85) {
+                    breakBow('string');
+                    clearInterval(stringInterval);
+                    return;
+                }
+            }, 50);
+        };
+
+        const endStringing = (e) => {
+            e.preventDefault();
+            if (!isStringingPressed || gameState.isBroken) return;
+            
+            isStringingPressed = false;
+            clearInterval(stringInterval);
+            bendSound.pause();
+            
+            // Check if string attachment is perfect
+            if (stringProgress >= 55 && stringProgress <= 70) {
+                // Victory!
+                gameState.stringAttached = true;
+                stringPoint.style.display = 'none';
+                victory();
+            } else if (stringProgress < 55) {
+                showFeedback('String too loose! Try again.', '#ef4444');
+                string.style.height = '45%';
+            } else {
+                // String breaks from over-tension
+                breakBow('string');
+            }
+        };
+
+        stringPoint.addEventListener('touchstart', startStringing);
+        stringPoint.addEventListener('touchend', endStringing);
+        stringPoint.addEventListener('touchcancel', endStringing);
+        stringPoint.addEventListener('mousedown', startStringing);
+        stringPoint.addEventListener('mouseup', endStringing);
+
+        function breakBow(type) {
+            if (gameState.isBroken) return;
+            
+            gameState.isBroken = true;
+            breakSound.currentTime = 0;
+            breakSound.play().catch(e => console.log('Audio play prevented:', e));
+            
+            // Vibrate phone
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200, 100, 400]);
+            }
+            
+            if (type === 'string') {
+                showFeedback('The string snapped!', '#8b1a1a');
+                string.style.background = 'transparent';
+                // Create break effect
+                for (let i = 0; i < 3; i++) {
+                    const piece = document.createElement('div');
+                    piece.style.cssText = `
+                        position: absolute;
+                        top: ${30 + i * 20}%;
+                        left: 50%;
+                        width: 2px;
+                        height: 40px;
+                        background: #c9b393;
+                        transform: translateX(-50%) rotate(${Math.random() * 360}deg);
+                        animation: break 0.3s ease-out forwards;
+                    `;
+                    document.getElementById('bow').appendChild(piece);
+                }
+            } else {
+                showFeedback('The bow shattered!', '#8b1a1a');
+                bowLimb.classList.add('broken');
+            }
+            
+            setTimeout(() => {
+                resetGame();
+            }, 2000);
+        }
+
+        function showFeedback(message, color = '#8b1a1a') {
+            feedback.textContent = message;
+            feedback.style.color = color;
+            feedback.classList.add('show');
+            setTimeout(() => {
+                feedback.classList.remove('show');
+            }, 2000);
+        }
+
+        function resetGame() {
+            gameState.bendsCompleted = [false, false, false, false, false, false, false, false];
+            gameState.bendProgress = [0, 0, 0, 0, 0, 0, 0, 0];
+            gameState.stringAttached = false;
+            gameState.isBroken = false;
+            gameState.bowStress = 0;
+            
+            bowLimb.style.transform = 'translateX(-50%)';
+            bowLimb.classList.remove('broken');
+            string.style.height = '45%';
+            string.style.background = 'linear-gradient(180deg, #e8d5b7 0%, #c9b393 100%)';
+            stringPoint.style.display = 'none';
+            
+            bendPoints.forEach(point => {
+                point.style.display = 'block';
+                point.style.background = 'radial-gradient(circle, rgba(212, 175, 55, 0.8) 0%, rgba(212, 175, 55, 0.3) 70%, transparent 100%)';
+                point.style.borderColor = 'var(--gold)';
+            });
+            
+            gamePhase.textContent = 'Phase 1: Bend the wood';
+            feedback.classList.remove('show');
+            updateStressMeter();
+            
+            // Remove any break pieces
+            document.querySelectorAll('.bow > div').forEach(el => {
+                if (!el.classList.contains('bow-limb') && !el.classList.contains('string') && 
+                    !el.classList.contains('bend-point') && !el.classList.contains('string-point') &&
+                    !el.classList.contains('grip')) {
+                    el.remove();
+                }
+            });
+            
+            gameState.attempts++;
+            attemptsDisplay.textContent = `Attempts: ${gameState.attempts}`;
+        }
+
+        function victory() {
+            setTimeout(() => {
+                gameScreen.style.display = 'none';
+                victoryScreen.style.display = 'flex';
+                document.getElementById('victoryStats').textContent = 
+                    `You succeeded after ${gameState.attempts} ${gameState.attempts === 1 ? 'attempt' : 'attempts'}!`;
+                
+                // Confetti celebration
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100, 50, 100, 50, 200]);
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
